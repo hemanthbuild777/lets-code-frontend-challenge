@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Let's Code — Free Placement Prep & DSA Roadmaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#060A12;--surface:#0D1526;--card:rgba(16,26,52,0.75);
+  --border:rgba(100,120,200,0.18);--border-h:rgba(124,111,255,0.45);
+  --mint:#00FF88;--violet:#7C6FFF;--rose:#FF6B6B;--amber:#FFB347;--sky:#38BDF8;
+  --text:#E8EAF0;--muted:#7A869A;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
+  --r:10px;--r-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+/* GRID BG */
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(100,120,255,0.028) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(100,120,255,0.028) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 2rem;
+  background:rgba(6,10,18,0.85);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border)}
+.logo{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--mint);
+  text-decoration:none;display:flex;align-items:center;gap:0.4rem}
+.logo span{color:var(--text)}
+.nav-links{display:flex;list-style:none;gap:0;align-items:center}
+.nav-links li{position:relative}
+.nav-links>li>a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;
+  padding:0.5rem 0.9rem;display:block;transition:color .2s}
+.nav-links>li>a:hover{color:var(--text)}
+/* dropdown */
+.has-dropdown:hover .dropdown{display:block}
+.dropdown{display:none;position:absolute;top:100%;left:0;min-width:220px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:0.5rem 0;z-index:300;box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.dropdown a{display:block;padding:0.6rem 1.2rem;color:var(--muted);text-decoration:none;
+  font-size:0.83rem;transition:all .15s}
+.dropdown a:hover{color:var(--mint);background:rgba(0,255,136,0.06)}
+.nav-cta{background:var(--mint)!important;color:var(--void)!important;
+  padding:0.45rem 1.1rem!important;border-radius:6px;font-weight:700!important;
+  font-size:0.82rem!important;margin-left:0.5rem}
+.nav-cta:hover{opacity:0.88}
+.ham{display:none;background:none;border:none;cursor:pointer;padding:0.5rem;color:var(--text);font-size:1.4rem}
+@media(max-width:860px){.nav-links{display:none}.ham{display:block}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:5rem 2rem 4rem;z-index:1;text-align:center;overflow:hidden}
+.glow-orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{width:700px;height:500px;top:50%;left:50%;transform:translate(-50%,-55%);
+  background:radial-gradient(ellipse,rgba(124,111,255,0.11) 0%,transparent 65%)}
+.orb2{width:400px;height:400px;top:20%;right:5%;
+  background:radial-gradient(circle,rgba(0,255,136,0.06) 0%,transparent 65%)}
+
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.22);
+  border-radius:100px;padding:0.32rem 1rem;font-family:var(--mono);font-size:0.75rem;
+  color:var(--mint);margin-bottom:1.75rem}
+.bdot{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+
+.hero-terminal{font-family:var(--mono);font-size:.88rem;color:var(--muted);
+  margin-bottom:1.25rem;display:flex;justify-content:center;align-items:center;gap:.4rem;flex-wrap:wrap}
+.pr{color:var(--mint)}.cmd-txt{color:var(--violet)}
+.cur{display:inline-block;width:2px;height:1em;background:var(--mint);
+  animation:blink 1s step-end infinite;vertical-align:text-bottom;margin-left:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+h1.hero-h1{font-size:clamp(2.4rem,6.5vw,5.2rem);font-weight:800;line-height:1.08;
+  letter-spacing:-.035em;margin-bottom:1.4rem;max-width:880px;margin-left:auto;margin-right:auto}
+.line1{color:var(--text);display:block}
+.line2{display:block;background:linear-gradient(130deg,var(--mint),var(--violet) 60%,var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-sub{font-size:clamp(.95rem,2vw,1.15rem);color:var(--muted);max-width:580px;
+  margin:0 auto 2.25rem;font-weight:400}
+
+.ctas{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-p{display:inline-flex;align-items:center;gap:.45rem;background:var(--mint);
+  color:var(--void);padding:.82rem 1.8rem;border-radius:8px;font-weight:700;font-size:.92rem;
+  text-decoration:none;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 0 28px rgba(0,255,136,.28)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(0,255,136,.48)}
+.btn-g{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--border);
+  color:var(--text);padding:.82rem 1.8rem;border-radius:8px;font-weight:600;font-size:.92rem;
+  text-decoration:none;background:var(--card);backdrop-filter:blur(10px);
+  transition:border-color .2s,transform .2s}
+.btn-g:hover{border-color:var(--violet);transform:translateY(-2px)}
+
+.hero-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.stat .num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--mint);display:block;line-height:1}
+.stat .lbl{font-size:.75rem;color:var(--muted);margin-top:.2rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── SOCIAL BAR ── */
+.social-bar{position:relative;z-index:1;padding:1.2rem 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:rgba(13,21,38,0.6);backdrop-filter:blur(10px)}
+.social-bar-inner{max-width:1200px;margin:0 auto;padding:0 2rem;
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+.soc-link{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);
+  text-decoration:none;font-size:.82rem;font-weight:500;padding:.4rem .75rem;
+  border:1px solid var(--border);border-radius:6px;transition:all .2s}
+.soc-link:hover{border-color:var(--mint);color:var(--mint)}
+.soc-link svg{width:15px;height:15px;fill:currentColor}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.sec{padding:5.5rem 0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;color:var(--violet);text-transform:uppercase;
+  letter-spacing:.12em;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.eyebrow::before{content:'//';color:var(--mint)}
+h2.stitle{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:800;line-height:1.18;
+  letter-spacing:-.025em;margin-bottom:.85rem}
+.sdesc{color:var(--muted);font-size:1rem;max-width:540px;line-height:1.7}
+
+/* card base */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);
+  backdrop-filter:blur(12px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:0 10px 40px rgba(124,111,255,.14)}
+
+/* ── ROADMAP ── */
+.roadmap-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3rem;position:relative}
+.roadmap-steps::before{content:'';position:absolute;top:27px;left:calc(10% + 28px);right:calc(10% + 28px);
+  height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--mint),var(--violet),transparent);opacity:.35}
+.rstep{text-align:center;padding:0 .75rem;position:relative}
+.scircle{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;
+  background:var(--surface);font-family:var(--mono);font-size:.82rem;font-weight:700;
+  color:var(--muted);transition:all .3s;position:relative;z-index:1;text-decoration:none}
+.rstep:hover .scircle{border-color:var(--mint);color:var(--mint);box-shadow:0 0 20px rgba(0,255,136,.3)}
+.stname{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.stdesc{font-size:.76rem;color:var(--muted);line-height:1.45}
+@media(max-width:700px){
+  .roadmap-steps{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .roadmap-steps::before{display:none}
+}
+
+/* ── AI TOOLS ── */
+.tools-bg{background:linear-gradient(180deg,transparent,rgba(124,111,255,.04),transparent)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.5rem}
+@media(max-width:1000px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tools-grid{grid-template-columns:1fr}}
+.tool-card{padding:1.4rem;display:block;text-decoration:none;color:inherit;position:relative}
+.tool-card.feat{border-color:rgba(0,255,136,.28);background:rgba(0,255,136,.04)}
+.tool-card.feat:hover{border-color:var(--mint);box-shadow:0 10px 40px rgba(0,255,136,.15)}
+.ttag{font-family:var(--mono);font-size:.65rem;padding:.18rem .55rem;border-radius:4px;
+  margin-bottom:.9rem;display:inline-block;font-weight:600}
+.tnew{background:rgba(0,255,136,.1);color:var(--mint)}
+.thot{background:rgba(255,107,107,.1);color:var(--rose)}
+.tai{background:rgba(124,111,255,.1);color:var(--violet)}
+.tfree{background:rgba(255,179,71,.1);color:var(--amber)}
+.ticon{font-size:1.8rem;margin-bottom:.65rem;display:block}
+.tname{font-weight:700;font-size:1rem;margin-bottom:.35rem}
+.tdesc{font-size:.82rem;color:var(--muted);line-height:1.5}
+.tmetric{margin-top:.85rem;font-family:var(--mono);font-size:.72rem;color:var(--mint)}
+.tools-all{text-align:center;margin-top:2rem}
+
+/* ── RESUME TEMPLATES ── */
+.resume-sec{background:linear-gradient(135deg,rgba(0,255,136,.025),rgba(124,111,255,.04))}
+.templates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+@media(max-width:700px){.templates-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.templates-grid{grid-template-columns:1fr}}
+.tmpl-card{border-radius:var(--r-lg);overflow:hidden;text-decoration:none;color:inherit;
+  border:1px solid var(--border);background:var(--card);transition:all .2s}
+.tmpl-card:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,255,136,.15)}
+.tmpl-preview{height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;background:linear-gradient(135deg,rgba(124,111,255,.08),rgba(0,255,136,.08))}
+.tmpl-footer{padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between}
+.tmpl-name{font-weight:700;font-size:.92rem}
+.tmpl-badge{font-family:var(--mono);font-size:.65rem;color:var(--mint);
+  background:rgba(0,255,136,.1);padding:.2rem .5rem;border-radius:4px}
+.tmpl-actions{display:flex;gap:.75rem;margin-top:2rem}
+
+/* ── COMPANIES ── */
+.co-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin-top:2.5rem}
+@media(max-width:800px){.co-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:500px){.co-grid{grid-template-columns:repeat(2,1fr)}}
+.co-card{padding:1.2rem 1rem;text-align:center;text-decoration:none;color:inherit;border-radius:var(--r-lg)}
+.co-card:hover{border-color:var(--mint);box-shadow:0 8px 30px rgba(0,255,136,.12)}
+.co-em{font-size:2rem;margin-bottom:.5rem;display:block}
+.co-name{font-weight:700;font-size:.88rem;margin-bottom:.2rem}
+.co-type{font-size:.7rem;color:var(--muted);font-family:var(--mono)}
+.co-more{text-align:center;margin-top:2rem}
+
+/* ── PYQ ── */
+.pyq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:2rem}
+@media(max-width:800px){.pyq-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:500px){.pyq-grid{grid-template-columns:repeat(2,1fr)}}
+.pyq-link{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;
+  border-radius:8px;text-decoration:none;color:var(--text);font-size:.84rem;font-weight:500;
+  border:1px solid var(--border);background:var(--card);transition:all .2s}
+.pyq-link:hover{border-color:var(--violet);color:var(--mint);transform:translateX(3px)}
+.pyq-dot{width:6px;height:6px;border-radius:50%;background:var(--violet);flex-shrink:0}
+
+/* ── JOB FINDER ── */
+.jf-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:760px){.jf-inner{grid-template-columns:1fr}}
+.jf-cards{display:flex;flex-direction:column;gap:.7rem}
+.jf-card{border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;
+  justify-content:space-between;backdrop-filter:blur(10px);animation:slideIn .5s ease forwards;opacity:0}
+.jf-card:nth-child(1){animation-delay:.1s}.jf-card:nth-child(2){animation-delay:.3s}
+.jf-card:nth-child(3){animation-delay:.5s}.jf-card:nth-child(4){animation-delay:.7s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+.jf-card:hover{border-color:var(--mint)}
+.jtitle{font-weight:600;font-size:.88rem;margin-bottom:.12rem}
+.jco{font-size:.75rem;color:var(--muted)}
+.mbadge{font-family:var(--mono);font-size:.74rem;font-weight:700;padding:.28rem .6rem;
+  border-radius:6px;white-space:nowrap;flex-shrink:0}
+.mh{background:rgba(0,255,136,.1);color:var(--mint)}
+.mm{background:rgba(124,111,255,.1);color:var(--violet)}
+.mk{background:rgba(255,179,71,.1);color:var(--amber)}
+.jf-feat{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem}
+.jf-feat li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.jf-feat li::before{content:'✓';color:var(--mint);font-family:var(--mono);font-size:.8rem;margin-top:.1rem;flex-shrink:0}
+
+/* ── RESOURCES ── */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+@media(max-width:760px){.res-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.res-grid{grid-template-columns:1fr}}
+.res-card{padding:1.6rem}
+.res-icon{font-size:1.8rem;margin-bottom:.75rem;display:block}
+.res-title{font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.res-links{list-style:none;display:flex;flex-direction:column;gap:.35rem;margin-top:.75rem}
+.res-links a{color:var(--muted);text-decoration:none;font-size:.83rem;
+  display:flex;align-items:center;gap:.4rem;transition:color .2s}
+.res-links a::before{content:'→';color:var(--violet);font-size:.75rem}
+.res-links a:hover{color:var(--mint)}
+
+/* ── STARTUPS ── */
+.startup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+@media(max-width:800px){.startup-grid{grid-template-columns:repeat(2,1fr)}}
+.startup-card{padding:1.3rem;text-decoration:none;color:inherit;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--card);transition:all .2s;display:block}
+.startup-card:hover{border-color:var(--violet);transform:translateY(-3px)}
+.sc-city{font-size:1.4rem;margin-bottom:.6rem;display:block}
+.sc-name{font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+.sc-desc{font-size:.78rem;color:var(--muted);line-height:1.45}
+.sc-arrow{display:inline-block;margin-top:.75rem;font-size:.78rem;color:var(--violet);font-family:var(--mono)}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+@media(max-width:760px){.testi-grid{grid-template-columns:1fr}}
+.tcard{padding:1.75rem}
+.toutcome{font-family:var(--mono);font-size:.73rem;color:var(--mint);
+  margin-bottom:.9rem;display:flex;align-items:center;gap:.35rem}
+.tquote{font-size:.88rem;line-height:1.68;color:var(--text);margin-bottom:1.2rem;
+  padding-left:1rem;border-left:2px solid var(--mint)}
+.tauthor{display:flex;align-items:center;gap:.75rem}
+.tavatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.8rem;color:var(--void);flex-shrink:0}
+.tname{font-weight:600;font-size:.88rem}
+.tmeta{font-size:.73rem;color:var(--muted)}
+
+/* ── COMMUNITY ── */
+.comm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+@media(max-width:760px){.comm-grid{grid-template-columns:repeat(2,1fr)}}
+.ccard{padding:1.3rem;text-align:center;text-decoration:none;color:inherit;
+  border-radius:var(--r-lg);border:1px solid var(--border);background:var(--card);transition:all .2s;display:block}
+.ccard:hover{border-color:var(--violet);transform:translateY(-3px)}
+.cicon{font-size:1.9rem;margin-bottom:.65rem;display:block}
+.cname{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.cdesc{font-size:.76rem;color:var(--muted)}
+
+/* ── JOB ALERTS ── */
+.alerts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+@media(max-width:760px){.alerts-grid{grid-template-columns:1fr}}
+.alert-card{padding:1.75rem}
+.ac-badge{font-family:var(--mono);font-size:.68rem;padding:.2rem .55rem;border-radius:4px;
+  margin-bottom:1rem;display:inline-block;font-weight:600}
+.ac-free{background:rgba(0,255,136,.1);color:var(--mint)}
+.ac-prem{background:rgba(255,179,71,.1);color:var(--amber)}
+.ac-start{background:rgba(124,111,255,.1);color:var(--violet)}
+.ac-title{font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
+.ac-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem}
+.ac-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.5rem}
+.ac-list li{font-size:.82rem;color:var(--muted);display:flex;gap:.5rem;align-items:center}
+.ac-list li::before{content:'✓';color:var(--mint);font-family:var(--mono);font-size:.75rem;flex-shrink:0}
+.ac-slinks{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.ac-slink{display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);text-decoration:none;
+  font-size:.78rem;padding:.3rem .65rem;border:1px solid var(--border);border-radius:6px;transition:all .2s}
+.ac-slink:hover{border-color:var(--mint);color:var(--mint)}
+
+/* ── CTA BANNER ── */
+.cta-wrap{padding:5rem 0}
+.cta-box{background:linear-gradient(135deg,rgba(0,255,136,.055),rgba(124,111,255,.09));
+  border:1px solid rgba(124,111,255,.22);border-radius:20px;padding:4rem 2.5rem;
+  text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;
+  background:radial-gradient(circle,rgba(0,255,136,.07),transparent 65%);pointer-events:none}
+.cta-box h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin-bottom:.9rem;letter-spacing:-.025em}
+.cta-box p{color:var(--muted);max-width:480px;margin:0 auto 2.2rem;font-size:1rem}
+.cta-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:4rem 0 2rem;position:relative;z-index:1}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand p{color:var(--muted);font-size:.85rem;max-width:240px;margin-top:.65rem;line-height:1.65}
+.foot-socs{display:flex;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap}
+.fsoc{width:32px;height:32px;border-radius:7px;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.88rem;text-decoration:none;
+  transition:all .2s;color:var(--muted)}
+.fsoc:hover{border-color:var(--mint);color:var(--mint)}
+.fcol h4{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.85rem;
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.fcol ul{list-style:none}
+.fcol li{margin-bottom:.5rem}
+.fcol a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .2s}
+.fcol a:hover{color:var(--mint)}
+.foot-bottom{border-top:1px solid var(--border);padding-top:1.4rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.foot-bottom p{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+.fi-d1{transition-delay:.1s}.fi-d2{transition-delay:.2s}.fi-d3{transition-delay:.3s}
+
+/* POPULAR PILLS */
+.popular-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;
+  border-radius:100px;border:1px solid var(--border);font-size:.78rem;color:var(--muted);
+  text-decoration:none;background:var(--card);transition:all .2s}
+.pill:hover{border-color:var(--mint);color:var(--mint)}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="logo" href="https://www.lets-code.co.in/">⬡ <span>Let's</span>Code</a>
+  <ul class="nav-links">
+    <li class="has-dropdown">
+      <a href="#">Learn ▾</a>
+      <div class="dropdown">
+        <a href="https://www.lets-code.co.in/articles/roadmap/">DSA Roadmap</a>
+        <a href="https://www.lets-code.co.in/articles/systemdesign/">System Design</a>
+        <a href="https://www.lets-code.co.in/articles/devopsroadmap/">DevOps</a>
+        <a href="https://www.lets-code.co.in/articles/AtoZ-Placement-Kit/">Placement Kit</a>
+        <a href="https://www.lets-code.co.in/100-days-dsa-challenge/">100 Days DSA</a>
+        <a href="https://www.lets-code.co.in/blogs/">Tech Blogs</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#">PYQs ▾</a>
+      <div class="dropdown">
+        <a href="https://www.lets-code.co.in/previousyearcodingquestion/google-previous-year-coding-questions/">Google PYQs</a>
+        <a href="https://www.lets-code.co.in/previousyearcodingquestion/amazon-previous-year-coding-questions/">Amazon PYQs</a>
+        <a href="https://www.lets-code.co.in/previousyearcodingquestion/tcspyq/">TCS PYQs</a>
+        <a href="https://www.lets-code.co.in/previousyearcodingquestion/meta-previous-year-coding-questions/">Meta PYQs</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#">Interview ▾</a>
+      <div class="dropdown">
+        <a href="https://www.lets-code.co.in/interview/javascriptinterview/">JavaScript</a>
+        <a href="https://www.lets-code.co.in/interview/oppsinterviewquestions/">OOPs</a>
+        <a href="https://www.lets-code.co.in/interview/dbmsinterview/">DBMS & OS</a>
+        <a href="https://www.lets-code.co.in/interview-experience/">Interview Experiences</a>
+      </div>
+    </li>
+    <li><a href="https://www.lets-code.co.in/jobs/">Jobs</a></li>
+    <li><a href="https://www.lets-code.co.in/startups-list/">Startups</a></li>
+    <li><a href="https://www.lets-code.co.in/explore/">Explore</a></li>
+    <li><a href="https://www.lets-code.co.in/dashboard/" class="nav-cta">AI Tools ⚡</a></li>
+  </ul>
+  <button class="ham" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">☰</button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+  <div style="max-width:900px;margin:0 auto;position:relative;z-index:1">
+    <div class="hero-badge"><span class="bdot"></span>Trusted by 1,00,000+ engineers across India</div>
+    <div class="hero-terminal">
+      <span class="pr">user@letscode:~$</span>
+      <span class="cmd-txt" id="typed"></span><span class="cur"></span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="line1">Everything You Need to</span>
+      <span class="line2">Land Your Dream Tech Job</span>
+    </h1>
+    <p class="hero-sub">8 free AI career tools · 1,000+ interview resources · 25+ company prep guides · Community of 1 lakh+ engineers — all in one place, always free.</p>
+    <div class="ctas">
+      <a class="btn-p" href="https://www.lets-code.co.in/dashboard/job-ready-score/" target="_blank" rel="noopener">⚡ Check Job Ready Score — Free</a>
+      <a class="btn-g" href="https://www.lets-code.co.in/dashboard/mocktest/" target="_blank" rel="noopener">▶ Start Mock Interview</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">1L+</span><span class="lbl">Engineers</span></div>
+      <div class="stat"><span class="num">8</span><span class="lbl">Free AI Tools</span></div>
+      <div class="stat"><span class="num">35+</span><span class="lbl">Interview Topics</span></div>
+      <div class="stat"><span class="num">25+</span><span class="lbl">Company Guides</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Bar -->
+<div class="social-bar">
+  <div class="social-bar-inner">
+    <span style="font-family:var(--mono);font-size:.75rem;color:var(--muted)">Join our community →</span>
+    <a class="soc-link" href="https://whatsapp.com/channel/0029Va9IblC7dmecjzkkn811" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="soc-link" href="https://t.me/offcampusjobsupdatess" target="_blank" rel="noopener">✈️ Telegram</a>
+    <a class="soc-link" href="https://www.linkedin.com/company/lets-code-forever/" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="soc-link" href="https://www.youtube.com/@letscodewithavinash" target="_blank" rel="noopener">▶ YouTube</a>
+    <a class="soc-link" href="https://www.instagram.com/lets__code/" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="soc-link" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">🎮 Discord</a>
+  </div>
+</div>
+
+<!-- ══ ROADMAP ══ -->
+<section class="sec">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">Your Journey</div>
+      <h2 class="stitle">From Student to Employed</h2>
+      <p class="sdesc">Every stage of your placement journey — covered in one platform.</p>
+    </div>
+    <div class="roadmap-steps fi">
+      <div class="rstep">
+        <a class="scircle" href="https://www.lets-code.co.in/articles/roadmap/" target="_blank" rel="noopener">01</a>
+        <div class="stname">Learn</div>
+        <div class="stdesc">DSA roadmaps, system design, DevOps & ML guides</div>
+      </div>
+      <div class="rstep">
+        <a class="scircle" href="https://www.lets-code.co.in/dashboard/mocktest/" target="_blank" rel="noopener">02</a>
+        <div class="stname">Practice</div>
+        <div class="stdesc">Mock interviews, company PYQs & DSA challenges</div>
+      </div>
+      <div class="rstep">
+        <a class="scircle" href="https://www.lets-code.co.in/dashboard/" target="_blank" rel="noopener">03</a>
+        <div class="stname">Optimize</div>
+        <div class="stdesc">AI tools for resume, LinkedIn & job ready score</div>
+      </div>
+      <div class="rstep">
+        <a class="scircle" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">04</a>
+        <div class="stname">Connect</div>
+        <div class="stdesc">16+ tech & city communities on Discord</div>
+      </div>
+      <div class="rstep">
+        <a class="scircle" href="https://www.lets-code.co.in/jobs/" target="_blank" rel="noopener">05</a>
+        <div class="stname">Get Hired</div>
+        <div class="stdesc">Job alerts, startup opps & interview experiences</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI TOOLS ══ -->
+<section class="sec tools-bg" id="tools">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">AI-Powered · Always Free</div>
+      <h2 class="stitle">Prepare Smarter, Get Hired Faster</h2>
+      <p class="sdesc">Eight free tools built to crack placements — mock tests, resume scanner, job finder, cover letter & more.</p>
+    </div>
+    <div class="tools-grid fi">
+      <a class="card tool-card feat" href="https://www.lets-code.co.in/dashboard/job-ready-score/" target="_blank" rel="noopener">
+        <span class="ttag tnew">NEW</span>
+        <span class="ticon">📊</span>
+        <div class="tname">Job Ready Score</div>
+        <div class="tdesc">Brutally honest AI score on your resume, LinkedIn & GitHub — with a personalised 90-day action plan.</div>
+        <div class="tmetric">→ 100 pt score</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/mocktest/" target="_blank" rel="noopener">
+        <span class="ttag thot">POPULAR</span>
+        <span class="ticon">🎯</span>
+        <div class="tname">Mock Interview</div>
+        <div class="tdesc">AI-generated MCQ tests across 35+ topics — DSA, CS fundamentals, aptitude & more.</div>
+        <div class="tmetric">→ 35+ topics</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/optimizeresume/" target="_blank" rel="noopener">
+        <span class="ttag tai">AI</span>
+        <span class="ticon">📄</span>
+        <div class="tname">AI Resume Studio</div>
+        <div class="tdesc">Score, edit & AI-improve your resume in one flow — download as PDF or DOC instantly.</div>
+        <div class="tmetric">→ 95% ATS pass rate</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/optimiselinkedin/" target="_blank" rel="noopener">
+        <span class="ttag tai">AI</span>
+        <span class="ticon">💼</span>
+        <div class="tname">LinkedIn Optimizer</div>
+        <div class="tdesc">AI suggestions to improve headline, summary & skills so recruiters find you first.</div>
+        <div class="tmetric">→ 3.5× more views</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/job-finder/" target="_blank" rel="noopener">
+        <span class="ttag tnew">NEW ✨</span>
+        <span class="ticon">🔍</span>
+        <div class="tname">AI Job Finder</div>
+        <div class="tdesc">AI searches 5+ live job boards, scores every job by fit, and tells you exactly whether to apply.</div>
+        <div class="tmetric">→ "Should I Apply?" Engine</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/cover-letter/" target="_blank" rel="noopener">
+        <span class="ttag tnew">NEW ✨</span>
+        <span class="ticon">✉️</span>
+        <div class="tname">Cover Letter AI</div>
+        <div class="tdesc">Paste resume & JD — AI writes an ATS-optimised cover letter with keywords in seconds.</div>
+        <div class="tmetric">→ 8–10 keywords auto</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/tracker/" target="_blank" rel="noopener">
+        <span class="ttag tfree">FREE</span>
+        <span class="ticon">📋</span>
+        <div class="tname">Job Tracker</div>
+        <div class="tdesc">Track every application in one Kanban board — status updates, interview prep links & more.</div>
+        <div class="tmetric">→ Kanban + List view</div>
+      </a>
+      <a class="card tool-card" href="https://www.lets-code.co.in/dashboard/github-optimizer/" target="_blank" rel="noopener">
+        <span class="ttag tnew">NEW ✨</span>
+        <span class="ticon">🐙</span>
+        <div class="tname">GitHub Optimizer</div>
+        <div class="tdesc">Enter any GitHub username — full AI review with profile score, README feedback & repo analysis.</div>
+        <div class="tmetric">→ 100 pt score</div>
+      </a>
+    </div>
+    <div class="tools-all fi">
+      <a class="btn-p" href="https://www.lets-code.co.in/user/dashboard/" target="_blank" rel="noopener">Open Full AI Toolkit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESUME TEMPLATES ══ -->
+<section class="sec resume-sec">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">6 Free Templates</div>
+      <h2 class="stitle">Build an ATS-Ready Resume in Minutes</h2>
+      <p class="sdesc">6 ATS-friendly templates — Classic, Campus, Sigma, Harvard and more. Fill in your details with live preview and download a PDF with clickable links instantly.</p>
+    </div>
+    <div class="templates-grid fi">
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">📄</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Classic</span><span class="tmpl-badge">ATS-Safe</span></div>
+      </a>
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">📑</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Executive</span><span class="tmpl-badge">ATS-Safe</span></div>
+      </a>
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">🗒️</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Clean</span><span class="tmpl-badge">ATS-Safe</span></div>
+      </a>
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">🎓</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Campus</span><span class="tmpl-badge">Student</span></div>
+      </a>
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">🏛️</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Harvard</span><span class="tmpl-badge">Premium</span></div>
+      </a>
+      <a class="tmpl-card" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">
+        <div class="tmpl-preview">⚡</div>
+        <div class="tmpl-footer"><span class="tmpl-name">Sigma</span><span class="tmpl-badge">Trending</span></div>
+      </a>
+    </div>
+    <div class="tmpl-actions fi">
+      <a class="btn-p" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">Browse All Templates →</a>
+      <a class="btn-g" href="https://www.lets-code.co.in/dashboard/resumes/" target="_blank" rel="noopener">My Saved Resumes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMPANIES ══ -->
+<section class="sec" id="companies">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">Company-Specific Prep</div>
+      <h2 class="stitle">Prepare for Any Company</h2>
+      <p class="sdesc">One page per company — PYQs, real interview experiences, open jobs, and AI prep tools, all in one place.</p>
+    </div>
+    <div class="co-grid fi">
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/google/" target="_blank" rel="noopener">
+        <span class="co-em">🔵</span><div class="co-name">Google</div><div class="co-type">FAANG</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/amazon/" target="_blank" rel="noopener">
+        <span class="co-em">🟠</span><div class="co-name">Amazon</div><div class="co-type">FAANG</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/microsoft/" target="_blank" rel="noopener">
+        <span class="co-em">🪟</span><div class="co-name">Microsoft</div><div class="co-type">FAANG</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/goldman-sachs/" target="_blank" rel="noopener">
+        <span class="co-em">💛</span><div class="co-name">Goldman Sachs</div><div class="co-type">Finance</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/flipkart/" target="_blank" rel="noopener">
+        <span class="co-em">🛒</span><div class="co-name">Flipkart</div><div class="co-type">E-commerce</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/tcs/" target="_blank" rel="noopener">
+        <span class="co-em">🔴</span><div class="co-name">TCS</div><div class="co-type">Service</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/infosys/" target="_blank" rel="noopener">
+        <span class="co-em">🟢</span><div class="co-name">Infosys</div><div class="co-type">Service</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/jp-morgan/" target="_blank" rel="noopener">
+        <span class="co-em">💙</span><div class="co-name">JP Morgan</div><div class="co-type">Finance</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/deloitte/" target="_blank" rel="noopener">
+        <span class="co-em">🔶</span><div class="co-name">Deloitte</div><div class="co-type">Consulting</div>
+      </a>
+      <a class="card co-card" href="https://www.lets-code.co.in/prepare/wipro/" target="_blank" rel="noopener">
+        <span class="co-em">⚡</span><div class="co-name">Wipro</div><div class="co-type">Service</div>
+      </a>
+    </div>
+    <div class="co-more fi">
+      <a class="btn-g" href="https://www.lets-code.co.in/prepare/" target="_blank" rel="noopener">View All 25+ Company Guides →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESOURCES ══ -->
+<section class="sec tools-bg" id="resources">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">1000+ Free Resources</div>
+      <h2 class="stitle">Everything You Need to Prepare</h2>
+      <p class="sdesc">From DSA roadmaps to company-specific PYQs — all curated, all free.</p>
+    </div>
+    <div class="res-grid fi">
+      <div class="card res-card">
+        <span class="res-icon">🗺️</span>
+        <div class="res-title">Roadmaps</div>
+        <div style="font-size:.82rem;color:var(--muted)">Step-by-step paths for DSA, System Design, React, Backend, DevOps, ML & AI.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/articles/roadmap/" target="_blank" rel="noopener">DSA Roadmap</a></li>
+          <li><a href="https://www.lets-code.co.in/articles/systemdesign/" target="_blank" rel="noopener">System Design</a></li>
+          <li><a href="https://www.lets-code.co.in/articles/devopsroadmap/" target="_blank" rel="noopener">DevOps Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="card res-card">
+        <span class="res-icon">💬</span>
+        <div class="res-title">Interview Questions</div>
+        <div style="font-size:.82rem;color:var(--muted)">Curated questions for JS, Python, React, DBMS, OS, OOPs, SQL, Core Java & more.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/interview/javascriptinterview/" target="_blank" rel="noopener">JavaScript</a></li>
+          <li><a href="https://www.lets-code.co.in/interview/oppsinterviewquestions/" target="_blank" rel="noopener">OOPs</a></li>
+          <li><a href="https://www.lets-code.co.in/interview/dbmsinterview/" target="_blank" rel="noopener">DBMS & OS</a></li>
+          <li><a href="https://www.lets-code.co.in/interview/advanced-placement-interview-questions/" target="_blank" rel="noopener">Placement Questions</a></li>
+        </ul>
+      </div>
+      <div class="card res-card">
+        <span class="res-icon">📝</span>
+        <div class="res-title">Company PYQs</div>
+        <div style="font-size:.82rem;color:var(--muted)">Previous year questions from TCS, Wipro, Infosys, Amazon, Microsoft, Meta & more.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/previousyearcodingquestion/google-previous-year-coding-questions/" target="_blank" rel="noopener">Google PYQs</a></li>
+          <li><a href="https://www.lets-code.co.in/previousyearcodingquestion/amazon-previous-year-coding-questions/" target="_blank" rel="noopener">Amazon PYQs</a></li>
+          <li><a href="https://www.lets-code.co.in/previousyearcodingquestion/tcspyq/" target="_blank" rel="noopener">TCS PYQs</a></li>
+          <li><a href="https://www.lets-code.co.in/previousyearcodingquestion/meta-previous-year-coding-questions/" target="_blank" rel="noopener">Meta PYQs</a></li>
+        </ul>
+      </div>
+      <div class="card res-card">
+        <span class="res-icon">🏆</span>
+        <div class="res-title">100 Days DSA Challenge</div>
+        <div style="font-size:.82rem;color:var(--muted)">Community DSA contest series — compete, learn, and win. Free T-shirts for top 5 winners.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/100-days-dsa-challenge/" target="_blank" rel="noopener">Register Now</a></li>
+          <li><a href="https://www.lets-code.co.in/challenges/" target="_blank" rel="noopener">View Challenges</a></li>
+        </ul>
+      </div>
+      <div class="card res-card">
+        <span class="res-icon">🎤</span>
+        <div class="res-title">Interview Experiences</div>
+        <div style="font-size:.82rem;color:var(--muted)">Real interview experiences from engineers at top companies — read, learn, and share yours.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/interview-experience/" target="_blank" rel="noopener">Read Experiences</a></li>
+          <li><a href="https://www.lets-code.co.in/interview-experience/new/" target="_blank" rel="noopener">Share Yours</a></li>
+        </ul>
+      </div>
+      <div class="card res-card">
+        <span class="res-icon">🎒</span>
+        <div class="res-title">Placement Kit</div>
+        <div style="font-size:.82rem;color:var(--muted)">Complete resources — cold email templates, resume guide, cover letters & FYP ideas.</div>
+        <ul class="res-links">
+          <li><a href="https://www.lets-code.co.in/articles/AtoZ-Placement-Kit/" target="_blank" rel="noopener">Placement Kit</a></li>
+          <li><a href="https://www.lets-code.co.in/articles/coldemailtemplates/" target="_blank" rel="noopener">Cold Email Templates</a></li>
+          <li><a href="https://www.lets-code.co.in/articles/finalyearprojects/" target="_blank" rel="noopener">FYP Ideas</a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- PYQ quick links -->
+    <div class="fi" style="margin-top:2.5rem">
+      <div class="eyebrow" style="margin-bottom:1rem">All Company PYQs</div>
+      <div class="pyq-grid">
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/google-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Google</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/meta-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Meta</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/apple-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Apple</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/nvidia-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Nvidia</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/uber-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Uber</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/swiggy-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Swiggy</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/razorpay-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Razorpay</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/phonepe-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>PhonePe</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/walmart-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Walmart</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/adobe-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Adobe</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/atlassian-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Atlassian</a>
+        <a class="pyq-link" href="https://www.lets-code.co.in/previousyearcodingquestion/goldman-sachs-previous-year-coding-questions/" target="_blank" rel="noopener"><span class="pyq-dot"></span>Goldman Sachs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JOB FINDER ══ -->
+<section class="sec">
+  <div class="container">
+    <div class="jf-inner">
+      <div class="fi">
+        <div class="eyebrow">AI Job Finder</div>
+        <h2 class="stitle">Upload Resume,<br>Get Matched Jobs</h2>
+        <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.95rem;line-height:1.7">Drop your PDF resume and Let's Code AI searches 5+ live job boards — including Adzuna India — scores every opening by fit, and shows you exactly where to apply.</p>
+        <ul class="jf-feat">
+          <li>Live Indian & global job listings in real-time</li>
+          <li>AI match score (0–100%) for every job</li>
+          <li>Skill gaps highlighted so you know what to learn</li>
+          <li>Filter by location, remote, or top matches</li>
+        </ul>
+        <a class="btn-p" href="https://www.lets-code.co.in/dashboard/job-finder/" target="_blank" rel="noopener">Find My Matching Jobs →</a>
+      </div>
+      <div class="jf-cards fi">
+        <div class="card jf-card">
+          <div><div class="jtitle">Software Engineer</div><div class="jco">Razorpay · Bangalore</div></div>
+          <span class="mbadge mh">92% Match</span>
+        </div>
+        <div class="card jf-card">
+          <div><div class="jtitle">Frontend Developer</div><div class="jco">Zepto · Mumbai</div></div>
+          <span class="mbadge mm">78% Match</span>
+        </div>
+        <div class="card jf-card">
+          <div><div class="jtitle">Full Stack Engineer</div><div class="jco">Groww · Remote</div></div>
+          <span class="mbadge mk">65% Match</span>
+        </div>
+        <div class="card jf-card" style="justify-content:center;border-style:dashed">
+          <span style="font-size:.8rem;color:var(--muted);font-family:var(--mono)">+ 50 more matched to your resume</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STARTUPS ══ -->
+<section class="sec tools-bg">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">Startup Ecosystem</div>
+      <h2 class="stitle">Explore Startups by Location</h2>
+      <p class="sdesc">Discover opportunities in India's top startup hubs and join the next generation of innovators.</p>
+    </div>
+    <div class="startup-grid fi">
+      <a class="startup-card" href="https://topmate.io/letscode/1020156" target="_blank" rel="noopener">
+        <span class="sc-city">🏙️</span>
+        <div class="sc-name">Bangalore</div>
+        <div class="sc-desc">India's Silicon Valley — 5000+ active startups, AI companies & unicorns.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1021879" target="_blank" rel="noopener">
+        <span class="sc-city">🌆</span>
+        <div class="sc-name">Hyderabad</div>
+        <div class="sc-desc">HITEC City ecosystem with IT, biotech & deep tech innovations.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1049450" target="_blank" rel="noopener">
+        <span class="sc-city">🏢</span>
+        <div class="sc-name">Gurgaon</div>
+        <div class="sc-desc">NCR's startup powerhouse — e-commerce to foodtech unicorns.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1072429" target="_blank" rel="noopener">
+        <span class="sc-city">⚙️</span>
+        <div class="sc-name">Pune</div>
+        <div class="sc-desc">Growing tech hub — SaaS, automotive tech & engineering.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1061831" target="_blank" rel="noopener">
+        <span class="sc-city">💰</span>
+        <div class="sc-name">Mumbai</div>
+        <div class="sc-desc">Financial capital — fintech, media & D2C startups.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1313312" target="_blank" rel="noopener">
+        <span class="sc-city">🚀</span>
+        <div class="sc-name">Product Based</div>
+        <div class="sc-desc">Join companies building cutting-edge products with engineering excellence.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1171184" target="_blank" rel="noopener">
+        <span class="sc-city">🌍</span>
+        <div class="sc-name">100% Remote</div>
+        <div class="sc-desc">Work from anywhere — flexible culture & global exposure.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+      <a class="startup-card" href="https://topmate.io/letscode/1375073" target="_blank" rel="noopener">
+        <span class="sc-city">🦄</span>
+        <div class="sc-name">Unicorn Startups</div>
+        <div class="sc-desc">Join India's billion-dollar club & revolutionize industries.</div>
+        <span class="sc-arrow">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JOB ALERTS ══ -->
+<section class="sec">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">Opportunities</div>
+      <h2 class="stitle">Trusted by 10,000+ Job Seekers</h2>
+      <p class="sdesc">Get daily job updates, premium batch-wise alerts & startup opportunities across India.</p>
+    </div>
+    <div class="alerts-grid fi">
+      <div class="card alert-card">
+        <span class="ac-badge ac-free">FREE</span>
+        <div class="ac-title">Free Job Updates</div>
+        <div class="ac-desc">Daily job alerts on WhatsApp, Telegram & LinkedIn — free, no spam, direct apply links.</div>
+        <div class="ac-slinks">
+          <a class="ac-slink" href="https://whatsapp.com/channel/0029Va9IblC7dmecjzkkn811" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="ac-slink" href="https://t.me/offcampusjobsupdatess" target="_blank" rel="noopener">✈️ Telegram</a>
+          <a class="ac-slink" href="https://www.linkedin.com/company/lets-code-forever/" target="_blank" rel="noopener">in LinkedIn</a>
+        </div>
+        <a class="btn-p" href="https://www.lets-code.co.in/jobs/" target="_blank" rel="noopener">Join Free →</a>
+      </div>
+      <div class="card alert-card">
+        <span class="ac-badge ac-prem">PREMIUM</span>
+        <div class="ac-title">Batch-wise Job Updates</div>
+        <div class="ac-desc">Lifetime exclusive access to batch-wise premium job alerts, verified opportunities & placement materials.</div>
+        <ul class="ac-list">
+          <li>Early notifications</li>
+          <li>Verified apply links</li>
+          <li>Resume & cover letter templates</li>
+        </ul>
+        <a class="btn-p" href="https://topmate.io/letscode/1126097" target="_blank" rel="noopener" style="background:var(--amber)">Get Premium Access →</a>
+      </div>
+      <div class="card alert-card">
+        <span class="ac-badge ac-start">STARTUPS</span>
+        <div class="ac-title">Startup Opportunities</div>
+        <div class="ac-desc">Curated startup jobs from Bangalore, Hyderabad, Pune & more — including 100% remote & unicorns.</div>
+        <ul class="ac-list">
+          <li>Bangalore, Remote & Unicorns</li>
+          <li>Product-based companies</li>
+          <li>3,200+ company database</li>
+        </ul>
+        <a class="btn-p" href="https://topmate.io/letscode/2071103" target="_blank" rel="noopener" style="background:var(--violet)">Get Startup Bundle →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="sec tools-bg">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">Student Success Stories</div>
+      <h2 class="stitle">What Our Community Says</h2>
+    </div>
+    <div class="testi-grid fi">
+      <div class="card tcard">
+        <div class="toutcome">✓ Landed a job at TCS</div>
+        <div class="tquote">The material really helped me land a job at TCS. I'm very thankful for it. Just wanted to appreciate the effort put in because it was very rewarding for me.</div>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(135deg,var(--mint),var(--violet))">JM</div>
+          <div><div class="tname">Jinal Mehta</div><div class="tmeta">B.Tech, DJ Sanghvi · Batch 2025</div></div>
+        </div>
+      </div>
+      <div class="card tcard">
+        <div class="toutcome">✓ Accelerated learning journey</div>
+        <div class="tquote">The abundance of technical resources here is astounding. Your generosity in sharing knowledge and passion for coding have enriched my life in ways I cannot fully express.</div>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(135deg,var(--rose),var(--violet))">KP</div>
+          <div><div class="tname">Kuldeep Panwar</div><div class="tmeta">CSE, IIST Indore · Batch 2025</div></div>
+        </div>
+      </div>
+      <div class="card tcard">
+        <div class="toutcome">✓ Career development support</div>
+        <div class="tquote">Your contributions have a positive impact on our education and career development, providing essential knowledge that has truly enriched my learning experience.</div>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(135deg,var(--amber),var(--rose))">MC</div>
+          <div><div class="tname">Megha Chhapre</div><div class="tmeta">B.Tech, Medicaps University · Batch 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMMUNITY ══ -->
+<section class="sec" id="community">
+  <div class="container">
+    <div class="fi">
+      <div class="eyebrow">16+ Communities</div>
+      <h2 class="stitle">Join Our Tech Communities</h2>
+      <p class="sdesc">Connect with like-minded developers in your area of interest.</p>
+    </div>
+    <div class="comm-grid fi">
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🧩</span><div class="cname">DSA Masters</div><div class="cdesc">Daily problems and structured discussions</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🌐</span><div class="cname">Full Stack Hub</div><div class="cdesc">Modern web development & frameworks</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">☁️</span><div class="cname">Cloud Computing</div><div class="cdesc">AWS, Azure, GCP & cloud-native</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🐱</span><div class="cname">Open Source</div><div class="cdesc">Contribute to projects, grow portfolio</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🤖</span><div class="cname">AI/ML Engineers</div><div class="cdesc">Machine learning & deep learning</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🛡️</span><div class="cname">Cyber Security</div><div class="cdesc">Ethical hacking & security</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">📊</span><div class="cname">Data Science</div><div class="cdesc">Analysis, visualization & stats</div>
+      </a>
+      <a class="ccard" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">
+        <span class="cicon">🧪</span><div class="cname">QA Community</div><div class="cdesc">Testing methodologies & QA</div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="fi">
+      <a class="btn-p" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener">Join Discord Community →</a>
+      &nbsp;&nbsp;
+      <a class="btn-g" href="https://www.lets-code.co.in/explore/" target="_blank" rel="noopener">Explore Developer Profiles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta-box fi">
+      <div class="eyebrow" style="justify-content:center">Free to join · No credit card · Instant access</div>
+      <h2>Start Your Placement Journey <span style="background:linear-gradient(130deg,var(--mint),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Today</span></h2>
+      <p>Join 1,00,000+ engineers who've used Let's Code to land offers at Google, Amazon, TCS, Infosys, and beyond.</p>
+      <div class="cta-btns">
+        <a class="btn-p" href="https://www.lets-code.co.in/dashboard/" target="_blank" rel="noopener">⚡ Open AI Toolkit — Free</a>
+        <a class="btn-g" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">Build My Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="https://www.lets-code.co.in/">⬡ <span>Let's</span>Code</a>
+        <p>AI-powered career tools, 1000+ free resources, and a community of 1 lakh+ engineers — everything you need to land your dream tech job.</p>
+        <div class="foot-socs">
+          <a class="fsoc" href="https://whatsapp.com/channel/0029Va9IblC7dmecjzkkn811" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+          <a class="fsoc" href="https://t.me/offcampusjobsupdatess" target="_blank" rel="noopener" title="Telegram">✈️</a>
+          <a class="fsoc" href="https://www.linkedin.com/company/lets-code-forever/" target="_blank" rel="noopener" title="LinkedIn">in</a>
+          <a class="fsoc" href="https://www.youtube.com/@letscodewithavinash" target="_blank" rel="noopener" title="YouTube">▶</a>
+          <a class="fsoc" href="https://www.instagram.com/lets__code/" target="_blank" rel="noopener" title="Instagram">📸</a>
+          <a class="fsoc" href="https://discord.gg/XRBheB9QF9" target="_blank" rel="noopener" title="Discord">🎮</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Learning</h4>
+        <ul>
+          <li><a href="https://www.lets-code.co.in/articles/roadmap/" target="_blank" rel="noopener">DSA Roadmap</a></li>
+          <li><a href="https://www.lets-code.co.in/articles/systemdesign/" target="_blank" rel="noopener">System Design</a></li>
+          <li><a href="https://www.lets-code.co.in/interview/interviewquestions/" target="_blank" rel="noopener">Interview Questions</a></li>
+          <li><a href="https://www.lets-code.co.in/previousyearcodingquestion/tcspyq/" target="_blank" rel="noopener">Company PYQs</a></li>
+          <li><a href="https://www.lets-code.co.in/100-days-dsa-challenge/" target="_blank" rel="noopener">100 Days Challenge</a></li>
+          <li><a href="https://www.lets-code.co.in/blogs/" target="_blank" rel="noopener">Tech Blogs</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>AI Tools</h4>
+        <ul>
+          <li><a href="https://www.lets-code.co.in/dashboard/mocktest/" target="_blank" rel="noopener">Mock Interview</a></li>
+          <li><a href="https://www.lets-code.co.in/dashboard/optimizeresume/" target="_blank" rel="noopener">Resume Optimizer</a></li>
+          <li><a href="https://www.lets-code.co.in/dashboard/optimiselinkedin/" target="_blank" rel="noopener">LinkedIn Optimizer</a></li>
+          <li><a href="https://www.lets-code.co.in/dashboard/job-ready-score/" target="_blank" rel="noopener">Job Ready Score</a></li>
+          <li><a href="https://www.lets-code.co.in/dashboard/job-finder/" target="_blank" rel="noopener">AI Job Finder</a></li>
+          <li><a href="https://www.lets-code.co.in/dashboard/cover-letter/" target="_blank" rel="noopener">Cover Letter AI</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://www.lets-code.co.in/interview-experience/" target="_blank" rel="noopener">Interview Experiences</a></li>
+          <li><a href="https://www.lets-code.co.in/startups-list/" target="_blank" rel="noopener">Startup Directory</a></li>
+          <li><a href="https://www.lets-code.co.in/explore/" target="_blank" rel="noopener">Explore Profiles</a></li>
+          <li><a href="https://www.lets-code.co.in/jobs/" target="_blank" rel="noopener">Job Opportunities</a></li>
+          <li><a href="https://www.lets-code.co.in/contests/" target="_blank" rel="noopener">Contests</a></li>
+          <li><a href="https://www.lets-code.co.in/feed/" target="_blank" rel="noopener">Feed</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://www.lets-code.co.in/about/" target="_blank" rel="noopener">About Us</a></li>
+          <li><a href="https://www.lets-code.co.in/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.lets-code.co.in/terms-and-conditions/" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://www.lets-code.co.in/terms-of-refund/" target="_blank" rel="noopener">Refund Policy</a></li>
+          <li><a href="https://www.lets-code.co.in/help-center/" target="_blank" rel="noopener">Help Center</a></li>
+          <li><a href="https://www.lets-code.co.in/contact/" target="_blank" rel="noopener">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Popular quick links -->
+    <div style="margin-bottom:1.5rem">
+      <span style="font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Popular: </span>
+      <a class="pill" href="https://www.lets-code.co.in/articles/roadmap/" target="_blank" rel="noopener">DSA Roadmap</a>
+      <a class="pill" href="https://www.lets-code.co.in/dashboard/mocktest/" target="_blank" rel="noopener">Mock Interview</a>
+      <a class="pill" href="https://www.lets-code.co.in/dashboard/job-finder/" target="_blank" rel="noopener">AI Job Finder</a>
+      <a class="pill" href="https://www.lets-code.co.in/dashboard/cover-letter/" target="_blank" rel="noopener">Cover Letter</a>
+      <a class="pill" href="https://www.lets-code.co.in/startups-list/" target="_blank" rel="noopener">Startup Jobs</a>
+      <a class="pill" href="https://www.lets-code.co.in/resume-templates/" target="_blank" rel="noopener">Resume Templates</a>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2026 Let's Code · Made with <span style="color:var(--rose)">♥</span> for developers · New Delhi, India</p>
+      <p>letscode@lets-code.co.in</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Typing animation
+const phrases=[
+  'npm run crack-placement --company=google',
+  'git commit -m "landed offer at TCS"',
+  'python prep.py --tool=mock-interview',
+  'curl -X GET /api/dream-job?score=100',
+];
+let pi=0,ci=0,del=false;
+const el=document.getElementById('typed');
+function type(){
+  const cur=phrases[pi];
+  if(!del){el.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,1900);return}}
+  else{el.textContent=cur.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length}}
+  setTimeout(type,del?38:78);
+}
+type();
+
+// Intersection observer
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
